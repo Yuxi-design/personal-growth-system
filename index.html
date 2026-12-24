@@ -241,7 +241,8 @@ function smartPlanForm(){
   }
  })
 }
-\nfunction exportJSON(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Personal-Growth-Backup-${today}.json`;a.click();URL.revokeObjectURL(a.href);toast('备份已导出')}
+
+function exportJSON(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Personal-Growth-Backup-${today}.json`;a.click();URL.revokeObjectURL(a.href);toast('备份已导出')}
 function importJSON(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!Array.isArray(x.tasks)||!Array.isArray(x.notes)||!Array.isArray(x.goals))throw Error('文件结构不符合要求');if(!confirm(`将导入备份：${x.tasks.length} 项任务、${x.goals.length} 个目标、${x.notes.length} 张便签。导入会替换当前全部数据，是否继续？`))return;data={...defaultData(),...x};save(true);render();toast('备份导入成功')}catch(e){alert('导入失败：'+e.message+'。当前数据未更改。')}};r.readAsText(file)}
 function goPage(p){page=p;$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#sidebar').classList.remove('open');render()}
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)goPage(b.dataset.page)});
